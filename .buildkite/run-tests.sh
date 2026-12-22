@@ -40,7 +40,6 @@ echo "--- Installing dependencies and running tests"
 set +e
 docker run --rm --network "${NET}" \
   -v "${PWD}:/app" -w /app \
-  -e YARN_CACHE_FOLDER=/app/.yarn-cache \
   -e NODE_ENV=test \
   -e DOTENV_CONFIG_QUIET=true \
   -e HOST=0.0.0.0 \
