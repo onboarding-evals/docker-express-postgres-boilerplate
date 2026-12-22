@@ -1,0 +1,45 @@
+agents:
+  queue: "linux-small"
+
+steps:
+  - label: ":typescript: Type check"
+    key: "type-check"
+    command: |
+      docker run --rm \
+        -v "$$PWD":/app -w /app \
+        -e YARN_CACHE_FOLDER=/app/.yarn-cache \
+        node:24 \
+        sh -c "yarn install --frozen-lockfile && yarn type-check"
+    cache:
+      paths:
+        - ".yarn-cache"
+      name: "yarn-cache"
+    timeout_in_minutes: 15
+
+  - label: ":eslint: Lint"
+    key: "lint"
+    command: |
+      docker run --rm \
+        -v "$$PWD":/app -w /app \
+        -e YARN_CACHE_FOLDER=/app/.yarn-cache \
+        node:24 \
+        sh -c "yarn install --frozen-lockfile && yarn lint"
+    cache:
+      paths:
+        - ".yarn-cache"
+      name: "yarn-cache"
+    timeout_in_minutes: 15
+
+  - label: ":hammer: Build"
+    key: "build"
+    command: |
+      docker run --rm \
+        -v "$$PWD":/app -w /app \
+        -e YARN_CACHE_FOLDER=/app/.yarn-cache \
+        node:24 \
+        sh -c "yarn install --frozen-lockfile && yarn build"
+    cache:
+      paths:
+        - ".yarn-cache"
+      name: "yarn-cache"
+    timeout_in_minutes: 15
