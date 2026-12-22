@@ -43,3 +43,22 @@ steps:
         - ".yarn-cache"
       name: "yarn-cache"
     timeout_in_minutes: 15
+
+  - label: ":jest: Tests (PostgreSQL)"
+    key: "tests"
+    command: "bash .buildkite/run-tests.sh"
+    cache:
+      paths:
+        - ".yarn-cache"
+      name: "yarn-cache"
+    timeout_in_minutes: 20
+    agents:
+      queue: "linux-medium"
+
+  - label: ":docker: Docker image build"
+    key: "docker-image"
+    command: |
+      docker build . -t docker-express-boilerplate:ci
+    timeout_in_minutes: 20
+    agents:
+      queue: "linux-medium"
